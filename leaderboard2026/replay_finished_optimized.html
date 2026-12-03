@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[大獎回放] 結束彈窗優化</title>
+<style>
+  :root{
+    --bg:#F5F6F7; --surface:#FFFFFF; --surface-2:#FBFBFC; --ink:#14181D; --ink-soft:#5B6570; --ink-faint:#8B93A0;
+    --line:#DFE3E7; --line-strong:#C9CFD5; --accent:#2B6E73; --accent-ink:#1D4F53; --warn:#B5502E; --warn-soft:#F5E3DC;
+    --good:#3F7A50; --good-soft:#E1EFE4; --flag-open:#D4126B; --flag-open-soft:#FBE1EC; --flag-wip:#2F6FB5; --flag-wip-soft:#E4EEF9;
+    --vtag:#7046C8; --vtag-soft:#EFE8FB; --shadow:rgba(20,24,29,.07); --rail-w:248px; --head-h:92px;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+    --bg:#10141A; --surface:#171C23; --surface-2:#1C222A; --ink:#E8ECEF; --ink-soft:#9AA3AF; --ink-faint:#6B7480;
+    --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16); --accent:#5FB3B8; --accent-ink:#8FD0D4;
+    --warn:#D97C5A; --warn-soft:rgba(217,124,90,.14); --good:#74B383; --good-soft:rgba(116,179,131,.14);
+    --flag-open:#FF5FA8; --flag-open-soft:rgba(255,95,168,.14); --flag-wip:#6FA8E8; --flag-wip-soft:rgba(111,168,232,.14);
+    --vtag:#B497F2; --vtag-soft:rgba(180,151,242,.14); --shadow:rgba(0,0,0,.35); } }
+  :root[data-theme="dark"]{
+    --bg:#10141A; --surface:#171C23; --surface-2:#1C222A; --ink:#E8ECEF; --ink-soft:#9AA3AF; --ink-faint:#6B7480;
+    --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16); --accent:#5FB3B8; --accent-ink:#8FD0D4;
+    --warn:#D97C5A; --warn-soft:rgba(217,124,90,.14); --good:#74B383; --good-soft:rgba(116,179,131,.14);
+    --flag-open:#FF5FA8; --flag-open-soft:rgba(255,95,168,.14); --flag-wip:#6FA8E8; --flag-wip-soft:rgba(111,168,232,.14);
+    --vtag:#B497F2; --vtag-soft:rgba(180,151,242,.14); --shadow:rgba(0,0,0,.35); }
+
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 'Noto Sans TC','IBM Plex Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Noto Serif TC','Source Serif 4',Georgia,serif; font-weight:600; color:var(--good); margin:0; }
+  a{ color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line-strong); }
+  a:hover{ color:var(--accent); }
+  p{ margin:0 0 14px; max-width:640px; }
+
+  /* header: top strip + numbered tab bar */
+  .head{ position:sticky; top:0; z-index:30; background:var(--surface); border-bottom:1px solid var(--line); }
+  .topstrip{ display:flex; align-items:center; gap:14px; padding:10px 28px 4px; }
+  .topstrip-name{ font-family:'Noto Serif TC',serif; font-weight:600; font-size:16px; color:var(--ink); border-bottom:none; }
+  .topstrip-sep{ color:var(--line-strong); } .topstrip-author{ color:var(--ink-soft); font-size:13px; }
+  .topstrip-date{ margin-left:auto; color:var(--ink-faint); font-size:13px; font-family:'IBM Plex Mono',monospace; }
+  .tabbar{ display:flex; gap:2px; overflow-x:auto; padding:0 20px; scrollbar-width:none; }
+  .tab{ flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:10px 14px 9px; border-bottom:2px solid transparent; color:var(--ink-soft); font-size:14px; white-space:nowrap; }
+  .tab:hover{ color:var(--ink); } .tab.on{ color:var(--ink); font-weight:600; border-bottom-color:var(--accent); }
+  .tab-n{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; opacity:.7; }
+  body.at-home .tabbar{ display:none; } body.at-home{ --head-h:49px; }
+
+  /* pages: one per tab, each with its own rail */
+  .page{ display:flex; max-width:1240px; margin:0 auto; } .page[hidden]{ display:none; }
+  .rail{ width:var(--rail-w); flex:0 0 auto; position:sticky; top:var(--head-h); align-self:flex-start; height:calc(100vh - var(--head-h)); overflow-y:auto; padding:28px 12px 40px 28px; }
+  .rail a{ display:flex; gap:10px; padding:6px 10px; border-radius:7px; border-bottom:none; color:var(--ink-soft); font-size:13.5px; }
+  .rail a:hover{ background:var(--surface-2); color:var(--ink); } .rail a.lv2{ padding-left:20px; font-size:12.5px; }
+  .rail a .n{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); flex:0 0 30px; }
+  .main{ flex:1 1 auto; min-width:0; padding:40px 40px 100px; max-width:900px; }
+  .section{ margin:64px 0; scroll-margin-top:calc(var(--head-h) + 16px); }
+  .section-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:6px; } .section h2{ font-size:24px; }
+  .section-num{ font-family:'IBM Plex Mono',monospace; color:var(--accent); font-size:14px; font-weight:600; }
+  .section-dek{ color:var(--ink-soft); font-size:14.5px; margin:6px 0 26px; }
+
+  /* home page */
+  .page.landing{ display:block; } .page.landing[hidden]{ display:none; }
+  .lmain{ padding:56px 40px 100px; } .cover{ margin-bottom:40px; }
+  .cover-tag{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--accent-ink); letter-spacing:.06em; margin-bottom:10px; }
+  .cover h1{ font-size:34px; margin-bottom:14px; } .cover-purpose{ font-size:16.5px; color:var(--ink-soft); max-width:680px; }
+  .meta{ display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13px; margin:0 0 16px; } .meta span{ color:var(--ink-faint); margin-right:6px; }
+  .lcards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(max(240px,calc((100% - 44px)/3)),1fr)); gap:22px; align-items:start; }
+  .lcard{ background:var(--surface); border:1px solid var(--line-strong); border-radius:12px; box-shadow:0 4px 10px var(--shadow); padding:18px 20px 20px; cursor:pointer; }
+  .lcard-h{ display:flex; align-items:center; gap:10px; font-size:20px; font-weight:700; color:var(--ink); border-bottom:none; margin-bottom:8px; }
+  .lcard-h .ln{ font-family:'IBM Plex Mono',monospace; font-size:18px; color:var(--accent); }
+  .ldesc{ font-size:13px; color:var(--ink-soft); margin:-2px 0 10px; } .lcard ul{ margin:0; padding-left:20px; }
+  .lcard li{ font-size:14px; line-height:1.9; color:var(--ink-faint); } .lcard li a{ color:var(--good); border-bottom:none; }
+
+  /* screen breakdown */
+  figure.ref{ margin:0 0 20px; } figure.ref img{ width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
+  figcaption{ font-size:13px; color:var(--ink-faint); margin-top:10px; }
+  .sub-head{ font-family:'IBM Plex Mono',monospace; font-size:15px; font-weight:700; color:var(--good); margin:34px 0 14px; cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px; }
+  .sub-head::-webkit-details-marker{ display:none; }
+  .sub-num{ font-size:11px; font-weight:600; background:var(--good-soft); border-radius:999px; padding:2px 8px; }
+  .sub-details-body{ position:relative; padding-left:22px; }
+  .collapse-rail{ position:absolute; top:0; bottom:0; left:0; width:18px; cursor:pointer; border-left:2px solid var(--line-strong); margin-left:8px; }
+  .table-wrap{ overflow-x:auto; margin:18px 0 8px; } table.fields{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.fields th{ text-align:left; font-size:11px; color:var(--ink-faint); font-weight:600; padding:0 14px 8px 0; border-bottom:1px solid var(--line-strong); white-space:nowrap; }
+  table.fields td{ padding:12px 14px 12px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-soft); }
+  table.fields td:nth-child(2){ font-weight:600; color:var(--ink); white-space:nowrap; }
+  .chip{ display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:3px 10px; border-radius:20px; border:1px solid var(--line-strong); margin:2px 4px 2px 0; background:var(--surface-2); }
+  .chip-dot{ width:7px; height:7px; border-radius:50%; background:var(--ink-faint); } .chip.on .chip-dot{ background:var(--good); } .chip.locked .chip-dot{ background:var(--warn); }
+
+  /* notes, flags, version tag */
+  .wf-note{ border-left:4px solid var(--warn); background:var(--warn-soft); border-radius:6px; padding:10px 14px; margin:0 0 20px; font-size:13px; color:var(--ink-soft); }
+  .tag-open,.tag-wip{ display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; color:#fff; margin:0 4px; white-space:nowrap; }
+  .tag-open{ background:var(--flag-open); } .tag-wip{ background:var(--flag-wip); }
+  .wip-note{ border:1px dashed var(--flag-wip); border-left:4px solid var(--flag-wip); border-radius:6px; background:var(--flag-wip-soft); padding:10px 14px; margin:0 0 14px; font-size:12.5px; }
+  .openbar{ max-width:1160px; margin:20px auto; border:2px solid var(--flag-open); border-radius:8px; background:var(--flag-open-soft); padding:16px 18px; font-size:13px; }
+  .openbar-h{ font-weight:700; color:var(--flag-open); }
+  .openfab{ position:fixed; right:18px; bottom:18px; z-index:900; padding:9px 15px; border-radius:22px; background:var(--flag-open); color:#fff; font-size:12px; font-weight:700; border-bottom:none; }
+  .vtag{ display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700; line-height:1.4; padding:1px 6px; border-radius:4px; background:var(--vtag-soft); color:var(--vtag); border:1px solid var(--vtag); vertical-align:middle; margin-left:6px; }
+
+  @media (max-width:900px){ :root{ --head-h:112px; } .rail{ display:none; } .main{ padding:32px 20px 80px; } .lmain{ padding:32px 16px 80px; } .topstrip-author,.topstrip-sep{ display:none; } }
+  @media print{ .head{ position:static; } .page[hidden]{ display:flex; } .rail,.openfab{ display:none; } }
+
+  table.fields td .num{ display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:#E5484D; color:#fff; font-size:11px; font-weight:800; }
+  table.fields.gt td:nth-child(2){ font-weight:400; color:var(--ink-soft); white-space:normal; }
+  table.fields.gt td:first-child{ font-weight:600; color:var(--ink); white-space:nowrap; }
+  table.fields.i18n{ font-size:12.5px; } table.fields.i18n td, table.fields.i18n th{ white-space:nowrap; } table.fields.i18n td:nth-child(2){ font-weight:400; color:var(--ink-soft); }
+  .pair{ display:grid; grid-template-columns:minmax(0,9fr) minmax(0,16fr); gap:14px; align-items:start; margin:0 0 8px; }
+  .pair figure{ margin:0; } .pair img{ width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
+  @media (max-width:700px){ .pair{ grid-template-columns:1fr; } }
+  .steps{ list-style:none; padding:0; margin:0 0 16px; counter-reset:s; }
+  .steps li{ position:relative; padding:10px 0 10px 44px; border-bottom:1px solid var(--line); font-size:14px; color:var(--ink-soft); }
+  .steps li b{ color:var(--ink); }
+  .steps li::before{ counter-increment:s; content:counter(s); position:absolute; left:4px; top:9px; width:26px; height:26px; border-radius:50%; background:var(--good-soft); color:var(--good); font:700 12px 'IBM Plex Mono',monospace; display:grid; place-items:center; }
+  .cta{ display:inline-flex; align-items:center; gap:8px; margin:8px 0 2px; padding:8px 16px; border-radius:8px; background:var(--accent); color:var(--surface); font-weight:700; font-size:14px; border-bottom:none; }
+  .cta:hover{ color:var(--surface); filter:brightness(1.1); }
+  .note{ border-left:4px solid var(--accent); background:var(--surface); border-radius:6px; padding:10px 14px; margin:0 0 16px; font-size:13.5px; color:var(--ink-soft); }
+  ol.openlist{ margin:8px 0 0; padding-left:22px; } ol.openlist li{ margin:2px 0; }
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="topstrip">
+    <a class="topstrip-name" href="#home">大獎回放結束彈窗優化 規格書</a><span class="topstrip-sep">·</span>
+    <span class="topstrip-author">企劃</span><span class="topstrip-date">2026-12-03</span>
+  </div>
+  <nav class="tabbar"><a class="tab" href="#home" data-tab="home">⌂ 首頁</a><a class="tab" href="#overview" data-tab="overview"><span class="tab-n">01</span>總覽</a><a class="tab" href="#ui" data-tab="ui"><span class="tab-n">02</span>畫面(UI)</a><a class="tab" href="#split" data-tab="split"><span class="tab-n">03</span>分工</a><a class="tab" href="#copy" data-tab="copy"><span class="tab-n">04</span>文案</a><a class="tab" href="#events" data-tab="events"><span class="tab-n">05</span>事件記錄</a><a class="tab" href="#history" data-tab="history"><span class="tab-n">06</span>修改紀錄</a></nav>
+</header>
+
+
+<div class="page landing" id="home" data-tab="home"><main class="lmain">
+  <div class="cover">
+    <div class="cover-tag">CRM · 排行榜 · 大獎回放</div>
+    <h1>大獎回放結束彈窗優化</h1>
+    <p class="cover-purpose">玩家看完一段大獎回放後，用一個彈窗提供下一步：分享這段回放、試玩這款遊戲，或再看一次。</p>
+    <div class="meta"><div><span>類型</span>CRM 玩家端功能</div><div><span>版本</span>V1.0</div><div><span>日期</span>2026-12-03</div><div><span>作者</span>企劃</div><div><span>平台</span>Force / Combo Gaming</div></div>
+    <div class="wf-note">本文件畫面為 UI 設計稿示意，僅供參考；實際畫面以美術團隊的定稿 UI 為準。</div>
+  </div>
+  <div class="lcards">
+    <div class="lcard" data-go="overview"><a class="lcard-h" href="#overview"><span class="ln">01</span>總覽</a><p class="ldesc">目的、做與不做，以及與排行榜規格書的關係。</p><ul><li><a href="#purpose">目的</a></li><li><a href="#scope">做／不做</a></li><li><a href="#relation">與排行榜規格書的關係</a></li></ul></div>
+    <div class="lcard" data-go="ui"><a class="lcard-h" href="#ui"><span class="ln">02</span>畫面(UI)</a><p class="ldesc">從播放到彈窗出現的流程、彈窗拆解與狀態。</p><ul><li><a href="#flow">使用流程</a></li><li><a href="#screens">畫面拆解</a></li><li><a href="#s-states">狀態一覽</a></li></ul></div>
+    <div class="lcard" data-go="split"><a class="lcard-h" href="#split"><span class="ln">03</span>分工</a><p class="ldesc">CRM、遊戲端與後端各自負責什麼。</p><ul><li><a href="#split-table">誰做什麼</a></li></ul></div>
+    <div class="lcard" data-go="copy"><a class="lcard-h" href="#copy"><span class="ln">04</span>文案</a><p class="ldesc">彈窗文字的 key 與 14 語系翻譯。</p><ul><li><a href="#copy-table">CRM 文案</a></li></ul></div>
+    <div class="lcard" data-go="events"><a class="lcard-h" href="#events"><span class="ln">05</span>事件記錄</a><p class="ldesc">彈窗出現與各按鈕點擊的記錄。</p><ul><li><a href="#event-table">前端事件</a></li></ul></div>
+    <div class="lcard" data-go="history"><a class="lcard-h" href="#history"><span class="ln">06</span>修改紀錄</a><p class="ldesc">各版本的修改摘要。</p><ul><li><a href="#changelog">修改紀錄</a></li></ul></div>
+  </div>
+</main></div>
+
+<div class="page" id="overview" data-tab="overview">
+  <nav class="rail"><a href="#purpose"><span class="n">01</span>目的</a><a href="#scope"><span class="n">02</span>做／不做</a><a href="#relation"><span class="n">03</span>與排行榜規格書的關係</a></nav>
+  <main class="main">
+    <section class="section" id="purpose"><div class="section-head"><span class="section-num">01</span><h2>目的</h2></div>
+      <p>原本的回放在結算後只有「再看一次」。本功能在回放結束時顯示彈窗，讓玩家可以：</p>
+      <div class="table-wrap"><table class="fields gt"><tbody>
+        <tr><td>分享</td><td>複製這段回放的連結傳給別人；拿到連結的人不需登入即可觀看。</td></tr>
+        <tr><td>試玩</td><td>直接去玩這款遊戲的 DEMO。</td></tr>
+        <tr><td>再看一次</td><td>從頭重播同一局。</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="section" id="scope"><div class="section-head"><span class="section-num">02</span><h2>做／不做</h2></div>
+      <div class="table-wrap"><table class="fields gt"><thead><tr><th>項目</th><th>做／不做</th><th>說明</th></tr></thead><tbody>
+        <tr><td>回放結束彈窗</td><td><span class="chip on"><span class="chip-dot"></span>做</span></td><td>直式、橫式都有。</td></tr>
+        <tr><td>分享回放</td><td><span class="chip on"><span class="chip-dot"></span>做</span></td><td>以<b>複製連結</b>的方式分享，並顯示已複製提示。</td></tr>
+        <tr><td>試玩 DEMO</td><td><span class="chip on"><span class="chip-dot"></span>做</span></td><td>以新分頁開啟該款遊戲的 DEMO。</td></tr>
+        <tr><td>再看一次</td><td><span class="chip on"><span class="chip-dot"></span>做</span></td><td>取代排行榜規格書原本的 WATCH AGAIN。</td></tr>
+        <tr><td>關閉按鈕</td><td><span class="chip"><span class="chip-dot"></span>不做</span></td><td>彈窗沒有 ✕；玩家關閉瀏覽器分頁離開。</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="section" id="relation"><div class="section-head"><span class="section-num">03</span><h2>與排行榜規格書的關係</h2></div>
+      <div class="note">本功能接在《排行榜與大獎回放 規格書》的大獎回放之後：開啟方式、播放流程與回放網址規則都沿用該規格書（回放 01–04）。<br/>本功能取代該規格書 回放 05 ⑨ 的 WATCH AGAIN，並讓 CRM 的畫面出現在回放分頁內；該規格書需同步更新 回放 05 ①、⑨ 與相關文案。<br/><a class="cta" href="https://shaunlim-cell.github.io/shauns-spot/leaderboard2026/" target="_blank" rel="noopener">查看排行榜規格書 ↗</a></div>
+    </section>
+  </main>
+</div>
+
+<div class="page" id="ui" data-tab="ui">
+  <nav class="rail"><a href="#flow"><span class="n">01</span>使用流程</a><a href="#screens"><span class="n">02</span>畫面拆解</a><a class="lv2" href="#s-popup"><span class="n">02.1</span>回放結束彈窗</a><a href="#s-states"><span class="n">03</span>狀態一覽</a></nav>
+  <main class="main">
+    <section class="section" id="flow"><div class="section-head"><span class="section-num">01</span><h2>使用流程</h2></div>
+      <ol class="steps">
+        <li><b>開啟回放</b>：在排行榜點 ▶，以新分頁開啟；或從別人分享的連結開啟。</li>
+        <li><b>玩家按 SPIN</b>：依紀錄重演該局。</li>
+        <li><b>遊戲既有的演出與結算畫面</b>：大獎演出、Free Game 結算等，沿用遊戲原本的畫面。</li>
+        <li><b>玩家點擊關閉結算畫面</b>：遊戲端送出「回放結束」給 CRM。</li>
+        <li><b>顯示回放結束彈窗</b>：記錄 E13。</li>
+        <li><b>玩家選擇</b>：分享回放、試玩 DEMO、再看一次，或關閉分頁離開。</li>
+      </ol>
+    </section>
+    <section class="section" id="screens"><div class="section-head"><span class="section-num">02</span><h2>畫面拆解</h2></div>
+      <div class="wf-note">Figma UI 設計稿：version_ui_v4.2 › 回放結束<br/><a class="cta" href="https://www.figma.com/design/pwSfh60UZ9zRORNGsT4kAa/version_ui_v4.2?node-id=3215-24726&p=f&t=kjeVuQAiiryK1eHy-0" target="_blank" rel="noopener">查看 Figma 設計稿 ↗</a><br/>本文件畫面為 UI 設計稿示意，僅供參考；實際畫面以美術團隊的定稿 UI 為準。</div>
+      <details class="sub-details" id="s-popup" open>
+        <summary class="sub-head"><span class="sub-num">02.1</span>回放結束彈窗</summary>
+        <div class="sub-details-body"><div class="collapse-rail" title="收合本節"></div>
+          <p>回放結束後顯示，提供分享、試玩與再看一次三個選擇。</p>
+          <div class="pair">
+            <figure class="ref"><img src="images/p_finished.png" alt="回放結束彈窗 直式"><figcaption>直式</figcaption></figure>
+            <figure class="ref"><img src="images/l_finished.png" alt="回放結束彈窗 橫式"><figcaption>橫式</figcaption></figure>
+          </div>
+          <div class="table-wrap"><table class="fields">
+            <thead><tr><th>#</th><th>欄位</th><th>直式 / 橫式</th><th>狀態</th><th>說明</th></tr></thead>
+            <tbody>
+              <tr><td><span class="num">1</span></td><td>標題</td><td>相同</td><td>-</td><td>「REPLAY FINISHED」（<code>lb_rp_finished</code>）。</td></tr>
+              <tr><td><span class="num">2</span></td><td>遊戲圖示</td><td>相同</td><td>-</td><td>該局遊戲的縮圖，沿用各遊戲既有縮圖。</td></tr>
+              <tr><td><span class="num">3</span></td><td>遊戲名稱</td><td>相同</td><td>-</td><td>該局遊戲的名稱。</td></tr>
+              <tr><td><span class="num">4</span></td><td>Share Replay</td><td>相同</td><td><span class="chip on"><span class="chip-dot"></span>可點</span><span class="chip"><span class="chip-dot"></span>已複製</span></td><td>點擊後把該局的回放網址複製到剪貼簿，並顯示已複製提示（<code>lb_rp_copied</code>）。拿到網址的人不需登入即可觀看。記錄 E14。</td></tr>
+              <tr><td><span class="num">5</span></td><td>Play DEMO</td><td>相同</td><td><span class="chip on"><span class="chip-dot"></span>可點</span></td><td>以<b>新分頁</b>開啟該款遊戲的 DEMO。連結由公司 PP 伺服器提供，格式為 <code>https://games-pp.comboburst.com/{GameCode}/?demo=true</code>（例：<code>https://games-pp.comboburst.com/CallOfThor/?demo=true&amp;l=en-US</code>）。記錄 E15。</td></tr>
+              <tr><td><span class="num">6</span></td><td>Watch Again</td><td>相同</td><td><span class="chip on"><span class="chip-dot"></span>可點</span></td><td>關閉彈窗，回到待按 SPIN 的起始盤面，不自動開始；次數不限。記錄 E16。</td></tr>
+            </tbody>
+          </table></div>
+          <div class="note">彈窗沒有關閉按鈕，點彈窗以外的區域沒有反應；玩家關閉瀏覽器分頁離開。</div>
+        </div>
+      </details>
+    </section>
+    <section class="section" id="s-states"><div class="section-head"><span class="section-num">03</span><h2>狀態一覽</h2></div>
+      <div class="table-wrap"><table class="fields gt"><thead><tr><th>狀態</th><th>何時出現</th><th>玩家看到什麼</th></tr></thead><tbody>
+        <tr><td>彈窗出現</td><td>玩家點擊關閉遊戲的結算畫面後，遊戲端送出「回放結束」。</td><td>回放結束彈窗。記錄 E13。</td></tr>
+        <tr><td>已複製</td><td>點 Share Replay，複製成功。</td><td>已複製提示（<code>lb_rp_copied</code>）。彈窗不關閉。</td></tr>
+        <tr><td>再看一次</td><td>點 Watch Again。</td><td>彈窗關閉，回到待按 SPIN 的起始盤面。</td></tr>
+      </tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<div class="page" id="split" data-tab="split">
+  <nav class="rail"><a href="#split-table"><span class="n">01</span>誰做什麼</a></nav>
+  <main class="main"><section class="section" id="split-table"><div class="section-head"><span class="section-num">01</span><h2>誰做什麼</h2></div>
+    <div class="table-wrap"><table class="fields gt"><thead><tr><th>誰做</th><th>負責範圍</th></tr></thead><tbody>
+      <tr><td>CRM 前端</td><td>① 回放結束彈窗的畫面與三個按鈕的功能<br/>② 已複製提示<br/>③ 彈窗文案（04 文案）<br/>④ 事件記錄 E13–E16<br/>⑤ 依 PP 伺服器的 DEMO 網址格式，以新分頁開啟 DEMO</td></tr>
+      <tr><td>遊戲端</td><td>① 玩家點擊關閉結算畫面後，送出「回放結束」給 CRM<br/>② 收到「再看一次」後，回到待按 SPIN 的起始盤面</td></tr>
+    </tbody></table></div>
+  </section></main>
+</div>
+
+<div class="page" id="copy" data-tab="copy">
+  <nav class="rail"><a href="#copy-table"><span class="n">01</span>CRM 文案</a></nav>
+  <main class="main"><section class="section" id="copy-table"><div class="section-head"><span class="section-num">01</span><h2>CRM 文案</h2></div>
+    <p class="section-dek">併入排行榜的 CRM 14 語系表。</p>
+    <div class="table-wrap"><table class="fields i18n"><thead><tr><th>key</th><th>使用位置</th><th>zh-Hant</th><th>en</th><th>zh-Hans</th><th>ja-JP</th><th>ko-KR</th><th>th</th><th>vi</th><th>id</th><th>my-MM</th><th>bn</th><th>pt</th><th>es-ES</th><th>tr-TR</th><th>ru</th></tr></thead><tbody><tr><td><code>lb_rp_finished</code></td><td>彈窗標題 ①</td><td>回放結束</td><td>REPLAY FINISHED</td><td>回放结束</td><td>リプレイ終了</td><td>리플레이 종료</td><td>รีเพลย์จบแล้ว</td><td>KẾT THÚC PHÁT LẠI</td><td>REPLAY SELESAI</td><td>ပြန်ကြည့်ခြင်း ပြီးဆုံးပါပြီ</td><td>রিপ্লে শেষ</td><td>REPLAY CONCLUÍDO</td><td>REPETICIÓN FINALIZADA</td><td>TEKRAR BİTTİ</td><td>ПОВТОР ЗАВЕРШЁН</td></tr><tr><td><code>lb_rp_share</code></td><td>按鈕 ④</td><td>分享回放</td><td>Share Replay</td><td>分享回放</td><td>リプレイを共有</td><td>리플레이 공유</td><td>แชร์รีเพลย์</td><td>Chia sẻ phát lại</td><td>Bagikan Replay</td><td>ပြန်ကြည့်ခြင်းကို မျှဝေရန်</td><td>রিপ্লে শেয়ার করুন</td><td>Compartilhar replay</td><td>Compartir repetición</td><td>Tekrarı paylaş</td><td>Поделиться повтором</td></tr><tr><td><code>lb_rp_demo</code></td><td>按鈕 ⑤</td><td>試玩 DEMO</td><td>Play DEMO</td><td>试玩 DEMO</td><td>デモをプレイ</td><td>데모 플레이</td><td>เล่นเดโม</td><td>Chơi DEMO</td><td>Main DEMO</td><td>DEMO ကစားရန်</td><td>ডেমো খেলুন</td><td>Jogar DEMO</td><td>Jugar DEMO</td><td>DEMO oyna</td><td>Играть в DEMO</td></tr><tr><td><code>lb_rp_again</code></td><td>按鈕 ⑥</td><td>再看一次</td><td>Watch Again</td><td>再看一次</td><td>もう一度見る</td><td>다시 보기</td><td>ดูอีกครั้ง</td><td>Xem lại</td><td>Tonton lagi</td><td>ထပ်ကြည့်ရန်</td><td>আবার দেখুন</td><td>Ver novamente</td><td>Volver a ver</td><td>Tekrar izle</td><td>Смотреть снова</td></tr><tr><td><code>lb_rp_copied</code></td><td>已複製提示</td><td>已複製連結</td><td>Link copied</td><td>已复制链接</td><td>リンクをコピーしました</td><td>링크가 복사되었습니다</td><td>คัดลอกลิงก์แล้ว</td><td>Đã sao chép liên kết</td><td>Tautan disalin</td><td>လင့်ခ်ကို ကူးယူပြီးပါပြီ</td><td>লিংক কপি হয়েছে</td><td>Link copiado</td><td>Enlace copiado</td><td>Bağlantı kopyalandı</td><td>Ссылка скопирована</td></tr></tbody></table></div>
+    <div class="note"><b>正式語系表：</b><a href="https://docs.google.com/spreadsheets/d/1JAsBa9bzaInqtDErUXCpBY7kSIxlrlXJNJcKvi_9yWA/edit?gid=1250731089#gid=1250731089" target="_blank" rel="noopener">Google Sheet</a>。正式語系表為最新版本；與上表不一致時，以正式語系表為準。</div>
+  </section></main>
+</div>
+
+<div class="page" id="events" data-tab="events">
+  <nav class="rail"><a href="#event-table"><span class="n">01</span>前端事件</a></nav>
+  <main class="main"><section class="section" id="event-table"><div class="section-head"><span class="section-num">01</span><h2>前端事件</h2></div>
+    <p class="section-dek">編號接續《排行榜與大獎回放 規格書》的 E1–E12。</p>
+    <div class="table-wrap"><table class="fields gt"><thead><tr><th>事件</th><th>誰記錄</th><th>記錄內容與用途</th></tr></thead><tbody>
+      <tr><td>E13 · 回放結束彈窗顯示</td><td><code>🎮 前端</code></td><td>記錄：遊戲、該局識別碼。<b>用途</b>：算看完回放的比例（對照 E5 已按 SPIN）。</td></tr>
+      <tr><td>E14 · 點 Share Replay</td><td><code>🎮 前端</code></td><td>記錄：遊戲、該局識別碼。<b>用途</b>：算分享率。</td></tr>
+      <tr><td>E15 · 點 Play DEMO</td><td><code>🎮 前端</code></td><td>記錄：遊戲。<b>用途</b>：算看完回放後去試玩的比例。</td></tr>
+      <tr><td>E16 · 點 Watch Again</td><td><code>🎮 前端</code></td><td>記錄：遊戲、該局識別碼。<b>用途</b>：算重看率。</td></tr>
+    </tbody></table></div>
+    <div class="note">從分享連結開啟回放的人可能沒有玩家身分，記錄時玩家相關欄位留空。</div>
+  </section></main>
+</div>
+
+<div class="page" id="history" data-tab="history">
+  <nav class="rail"><a href="#changelog"><span class="n">01</span>修改紀錄</a></nav>
+  <main class="main"><section class="section" id="changelog"><div class="section-head"><span class="section-num">01</span><h2>修改紀錄</h2></div>
+    <p class="section-dek">每次內容調整在本表最上方新增一列，並於被修改的項目旁加註版號標籤（例：<span class="vtag">V1.1</span>）。</p>
+    <div class="table-wrap"><table class="fields gt"><thead><tr><th>修改日期</th><th>版號</th><th>修改章節</th><th>摘要</th></tr></thead>
+      <tbody><tr><td>2026-12-03</td><td>V1.0</td><td>全文</td><td>首次發行。</td></tr></tbody></table></div>
+  </section></main>
+</div>
+
+
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page')), tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function show(t){ pages.forEach(function(p){ p.hidden=p.dataset.tab!==t; }); tabs.forEach(function(a){ a.classList.toggle('on',a.dataset.tab===t); }); document.body.classList.toggle('at-home',t==='home'); }
+  function go(id){
+    var el=id&&document.getElementById(id);
+    if(!el){ show('home'); return scrollTo(0,0); }
+    if(el.classList.contains('page')){ show(id); return scrollTo(0,0); }
+    show(el.closest('.page').dataset.tab);
+    var d=el.closest('details'); if(d) d.open=true;
+    requestAnimationFrame(function(){ el.scrollIntoView({block:'start'}); });
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');
+    if(a){ e.preventDefault(); var id=decodeURIComponent(a.getAttribute('href').slice(1)); go(id); try{ history.replaceState(null,'','#'+id); }catch(_){} return; }
+    var c=e.target.closest('[data-go]'); if(c) go(c.dataset.go);
+    var r=e.target.closest('.collapse-rail'); if(r){ var det=r.closest('details'); det.open=false; det.scrollIntoView({block:'start'}); }
+  });
+  window.addEventListener('hashchange',function(){ go(decodeURIComponent(location.hash.slice(1))); });
+  go(decodeURIComponent(location.hash.slice(1)));
+})();
+</script>
+</body>
+</html>
