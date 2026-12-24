@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>抽寶箱成效優化 規格書 V1.4</title>
+<title>[抽寶箱+新手教學] 成效優化</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -598,7 +598,7 @@
 </head>
 <body>
 <header class="head">
-  <div class="topstrip"><a class="topstrip-name" href="#home">抽寶箱成效優化 規格書</a><span class="topstrip-ver">V1.4</span><span class="topstrip-sep">·</span><span style="color:var(--ink-faint);font-size:13px;">Milu</span><span class="topstrip-date">2026-12-18</span><button class="theme-btn" id="theme-btn" type="button">亮／暗</button></div>
+  <div class="topstrip"><a class="topstrip-name" href="#home">抽寶箱成效優化 規格書</a><span class="topstrip-ver">V1.5</span><span class="topstrip-sep">·</span><span style="color:var(--ink-faint);font-size:13px;">Milu</span><span class="topstrip-date">2026-12-24</span><button class="theme-btn" id="theme-btn" type="button">亮／暗</button></div>
   <div class="tabwrap"><button class="tab-arrow prev" type="button" aria-label="往左捲動頁籤" hidden>‹</button><nav class="tabbar" role="tablist"><a class="tab tab-home" href="#home" data-tab="home">⌂ 首頁</a><a class="tab" href="#overview" data-tab="overview"><span class="tab-n">01</span>總覽</a><a class="tab" href="#rules" data-tab="rules"><span class="tab-n">02</span>流程與共用規則</a><a class="tab" href="#f-a1" data-tab="f-a1"><span class="tab-n">03</span>A1 結算畫面</a><a class="tab" href="#f-a2" data-tab="f-a2"><span class="tab-n">04</span>A2 卡片提示</a><a class="tab" href="#f-a4" data-tab="f-a4"><span class="tab-n">05</span>A4 CRM icon</a><a class="tab" href="#f-a7" data-tab="f-a7"><span class="tab-n">06</span>A7 引導教學</a><a class="tab" href="#kpi" data-tab="kpi"><span class="tab-n">07</span>成效指標與事件</a><a class="tab" href="#assets" data-tab="assets"><span class="tab-n">08</span>UI 資源清單</a><a class="tab" href="#copy" data-tab="copy"><span class="tab-n">09</span>文案總表</a><a class="tab" href="#log" data-tab="log"><span class="tab-n">10</span>修改紀錄</a></nav><button class="tab-arrow next" type="button" aria-label="往右捲動頁籤" hidden>›</button></div>
 </header>
 
@@ -606,7 +606,7 @@
 <div class="page landing" id="home" data-tab="home"><main class="lmain">
 <div class="cover"><div class="cover-tag">CRM · 抽寶箱 · 成效優化</div><h1>抽寶箱成效優化</h1>
 <p class="cover-purpose">AWC 線路 11/18～11/20 的抽寶箱有兩個問題：<b>能抽沒抽</b>（達標玩家只有 29.1% 去抽）、<b>有卡沒用</b>（領卡玩家只有 14% 用過卡）。本規格只解決這兩件事：把玩家帶回寶箱、讓玩家第一次就會用卡。本規格沒寫到的，一律照抽寶箱原規格。</p>
-<div class="meta"><div><span>類型</span>既有功能優化（玩家端）</div><div><span>版本</span>V1.4</div><div><span>日期</span>2026-12-18</div><div><span>作者</span>Milu</div><div><span>平台</span>Force / Combo Gaming</div><div><span>依據</span>Daily Lucky Chest 活動成效簡報（資料截至 11/25）</div></div>
+<div class="meta"><div><span>類型</span>既有功能優化（玩家端）</div><div><span>版本</span>V1.5</div><div><span>日期</span>2026-12-24</div><div><span>作者</span>Milu</div><div><span>平台</span>Force / Combo Gaming</div><div><span>依據</span>Daily Lucky Chest 活動成效簡報（資料截至 11/25）</div></div>
 <div class="wf-note">文件內所有畫面皆為線框示意，僅供參考；實際畫面以美術團隊的定稿 UI 為準。</div>
 </div>
 <div class="callout warn" style="max-width:860px;margin-bottom:28px;"><strong>範圍提醒：</strong>本版做 A1、A2、A4、A7 與兩條卡片規則，見 總覽 › <a href="#scope">本版做與不做</a>。</div>
@@ -665,7 +665,7 @@
 <div class="sub-head"><span class="sub-num">02.2</span>身為系統</div>
 <ol class="stories">
 <li><span class="sn">7</span><span>身為系統，發 FREE SPIN 卡時，<b>最大獎卡隔天 00:00 起可用</b>，其他卡<b>領到就能用</b>。</span></li>
-<li><span class="sn">8</span><span>身為系統，我記錄每個帳號看過哪一段引導（A7-A、A7-B），<b>每段只觸發一次</b>。</span></li>
+<li><span class="sn">8</span><span>身為系統，我在玩家的瀏覽器記錄看過哪一段引導（A7-A、A7-B），<b>每段只觸發一次</b>（例外見 <a href="#guide-std">通用規則</a>）。</span></li>
 <li><span class="sn">9</span><span>身為系統，用 FREE SPIN 卡轉的局<b>不算進</b>寶箱的累積押注。</span></li>
 <li><span class="sn">10</span><span>身為系統，我記錄<a href="#ev-list">事件紀錄</a>列出的事件，供數據組計算成效。</span></li> <li><span class="sn">11</span><span>身為系統，每個帳號功能上線後的第一次開蛋，<b>固定開出最便宜的 FREE SPIN 卡</b>，其他格照活動設定。</span></li>
 </ol>
@@ -677,7 +677,7 @@
 <li>A1 結算畫面：拿掉「Daily limit reached」；9 格全部翻完時顯示結算彈窗（重置倒數＋「前往背包」按鈕）</li>
 <li>A2 翻到現在就能用的 FREE SPIN 卡時的提示（含「前往背包」按鈕）</li>
 <li>A4 CRM icon：外顯圖示改為功能本身的圖示（寶箱優先）；任一功能有紅點時外層顯示紅點；解鎖時搖動、提示對話框</li>
-<li>A7 FREE SPIN 卡引導：A7-A 寶箱引導、A7-B 背包引導；只教學，每個帳號各一次</li>
+<li>A7 FREE SPIN 卡引導：A7-A 寶箱引導、A7-B 背包引導；只教學，各出現一次</li>
 <li>卡片可用時間：除最大獎外，領到就能用</li> <li>第一抽固定卡：每個帳號第一次開蛋，固定開出最便宜的 FREE SPIN 卡</li>
 <li>新增事件紀錄（含目前沒記錄的 icon 點擊）</li>
 </ul></div>
@@ -816,8 +816,8 @@
 </section>
 
 <section class="section" id="guide-rules"><div class="section-head"><span class="section-num">02</span><h2>引導觸發規則</h2></div><table class="spec-table"><thead><tr><th style="width:120px"></th><th>A7-A 寶箱引導</th><th>A7-B 背包引導</th></tr></thead><tbody>
-<tr><td><strong>觸發條件</strong></td><td>帳號第一次從寶箱拿到能馬上用的 FREE SPIN 卡（最大獎卡不算），該次翻牌演出結束後觸發。第一抽固定是最便宜的 FREE SPIN 卡（見 <a href="#first-draw">第一抽固定卡</a>），所以通常第一抽就觸發。</td><td>帳號第一次打開背包時觸發，有沒有卡都一樣。</td></tr>
-<tr><td><strong>次數</strong></td><td colspan="2">跨線路共用；功能上線前開過寶箱、進過背包都不算；換裝置不重跳。其他照<a href="#guide-std">通用規則</a>。</td></tr>
+<tr><td><strong>觸發條件</strong></td><td>還沒看過 A7-A 時，從寶箱拿到能馬上用的 FREE SPIN 卡（最大獎卡不算），該次翻牌演出結束後觸發。第一抽固定是最便宜的 FREE SPIN 卡（見 <a href="#first-draw">第一抽固定卡</a>），所以通常第一抽就觸發。</td><td>還沒看過 A7-B 時，打開背包就觸發，有沒有卡都一樣。</td></tr>
+<tr><td><strong>次數</strong></td><td colspan="2">功能上線前開過寶箱、進過背包都不算。其他照<a href="#guide-std">通用規則</a>。</td></tr>
 <tr><td><strong>看過之後</strong></td><td>再翻到現在就能用的卡，只顯示 <a href="#ui-copy">A2 提示</a>。</td><td>之後打開背包照原規格顯示。</td></tr>
 </tbody></table>
 </section>
@@ -829,7 +829,7 @@
 <tr><td><strong>呈現方式</strong></td><td>顯示遮罩，框出要說明的位置；說明文字跟著框一起出現。步驟之間可由系統自動切換畫面（例如關閉彈窗、展開卡片、捲動畫面）。</td></tr>
 <tr><td><strong>文字</strong></td><td>每步最多兩句，每句中文盡量 12 個字以內。</td></tr>
 <tr><td><strong>按鈕</strong></td><td>第 1 步「下一步」（文字可依情境調整，例如「查看背包」），可另放「跳過教學」（按了算看過）；第 2 步「知道了」；只有 1 步時直接用「知道了」。</td></tr>
-<tr><td><strong>次數</strong></td><td>同一個引導，每位玩家只出現一次，紀錄存在後端。</td></tr>
+<tr><td><strong>次數</strong></td><td>同一個引導只出現一次。紀錄由前端存在玩家的瀏覽器，以下情況會再出現一次：換裝置、換瀏覽器、清除瀏覽資料、換到不同網域的線路（combo、fada、llg 為不同網域，紀錄不互通）。</td></tr>
 <tr><td><strong>只說明</strong></td><td>引導只說明，不替玩家使用道具或完成操作；為了說明，可以自動關閉彈窗、展開卡片或捲動畫面。需要示範道具時，用示意卡（見 <a href="#ui-guide-card">A7-B 示意卡</a>）。</td></tr>
 </tbody></table>
 </section>
@@ -839,7 +839,7 @@
 <tr><td>1</td><td>引導進行中斷線、關閉遊戲或重新整理</td><td>沒按到「知道了」或「跳過教學」就不算看過；下次觸發條件再發生時重新播放（A7-A：下次拿到能馬上用的卡；A7-B：下次打開背包），C2 的局數照當次的卡。</td></tr>
 <tr><td>2</td><td>引導進行中，寶箱進入每日重置時間</td><td>引導照常走完；結束後寶箱照原規格重置。</td></tr>
 <tr><td>3</td><td>同一次翻牌後，玩家很快連續翻下一格</td><td>引導期間寶箱格子不可點，引導結束才能繼續翻。</td></tr>
-<tr><td>4</td><td>寫入「已看過」失敗</td><td>前端照常結束引導；下次再觸發時以後端紀錄為準（最多多看一次，不影響派獎）。</td></tr>
+<tr><td>4</td><td>寫入「已看過」失敗</td><td>前端照常結束引導；下次觸發條件發生時會再播放（不影響派獎）。</td></tr>
 <tr><td>5</td><td>測試帳號第一抽沒拿到 FREE SPIN 卡</td><td>不觸發 A7-A，等第一次拿到能馬上用的卡才觸發；要回報的是 <a href="#first-draw">第一抽固定卡</a> 沒有生效。</td></tr>
 </tbody></table>
 </section>
@@ -907,7 +907,8 @@
 <div class="page" id="log" data-tab="log"><nav class="rail"><a href="#revlog"><span class="n">01</span>修改紀錄</a></nav><main class="main">
 <section class="section" id="revlog"><div class="section-head"><span class="section-num">01</span><h2>修改紀錄</h2></div>
 <div class="revlog"><table><thead><tr><th>版本</th><th>日期</th><th>修改者</th><th>內容</th></tr></thead><tbody>
-<tr class="hl-row"><td>V1.4</td><td>2026-12-18</td><td>Shaun</td><td><ul class="rd-list" style="margin:0;"><li><b>A2 提示</b>：動態改為從畫面左側由左往右滑入、往左滑出。</li><li><b>A7-A 結束</b>：按「知道了」後留在遊戲畫面，CRM 選單保持展開，不再回到寶箱；按「跳過教學」照舊留在寶箱（動態示意同步調整）。A1 配合：結算彈窗之後每次打開寶箱都會顯示（同現行）；第 9 格觸發 A7-A 且按「知道了」時，下次打開寶箱才顯示結算彈窗。</li><li><b>A7 美術定稿</b>：A7-B 第 2 步依 UI 定稿，示意卡第一款遊戲顯示為已選取、PROCEED 顯示為可按的樣式，用箭頭從遊戲指向 PROCEED（取代 ①② 編號），兩者只顯示、不可點；被框出的元件放大為原尺寸的 1.2 倍；A7-A ①②④、A7-B ①③ 換成 UI 定稿畫面；動態示意同步調整。</li><li><b>文案 C3、C11</b>：照 UI 定稿，C3 改為「FREE SPIN 卡已收在 {背包}！」，C11 結尾加「！」，各語系同步；示意卡底部「SAMPLE CARD」各語系都用英文，不翻譯。</li><li><b>A4 外圈</b>：解鎖時外圈滿圈後歸零，從下一階段重新開始。</li><li><b>A7-B 第 2 步</b>：背包捲動改為「遊戲或 PROCEED 被對話框擋住時才捲動」，不再限定直式。</li><li><b>文案 C1</b>：A2 提示文字照 UI 定稿拆成 2 行：第 1 行沿用 <code>chest_toast_fs_added</code>（文字改為第 1 行），第 2 行為強調色，新增 <code>chest_toast_fs_use_now</code>；動態示意同步調整。</li><li><b>橫式動態示意</b>：A2、A7-A、A7-B 加上橫式動態示意（版面照 UI 定稿的橫式畫面，時間同直式）；A4 的動態示意是 CRM icon 近照，直式、橫式相同。</li><li><b>A1 結算彈窗</b>：點彈窗以外的區域可關閉彈窗，留在寶箱畫面。</li><li><b>A7 步驟標示</b>：依 UI 定稿，對話框的「Step n/2」文字改為步驟指示點（2 個，不帶文字）；文案 C4 刪除步驟標示（fs_tut_step）；規格中的步驟名稱改為「第 1 步／第 2 步」；A7-A ① 換成 UI 定稿畫面；動態示意同步調整。</li><li><b>A7-B 動態示意</b>：示意卡改為連續動態：先展開，再往上捲動到第 2 步的位置（原本是直接切換）；卡片照 UI 定稿畫出「VIEW DETAILS」、收合鈕與底部「SAMPLE CARD」；結束時示意卡移除（原本會變回收合的卡）。</li><li><b>A4 搖動</b>：CRM icon 每次解鎖搖動一次（約 0.6 秒、約 3 下），多格同時解鎖只搖一次；選單寶箱項目約每 3 秒搖動一次，搖法同 CRM icon；FREE GAME、自動旋轉中照常搖動；搖動的樣子以設計師的動態設計為準。</li><li><b>動態</b>：A2、A4、A7 與 UI 資源清單拿掉動態秒數（保留 A2 提示停留約 2 秒，以及 A4 的搖動次數與間隔），動態示意只表達流程；實際動態與時間以設計師的動態設計為準。</li></ul></td></tr>
+<tbody> <tr class="hl-row"><td>V1.5</td><td>2026-12-24</td><td>Shaun</td><td><ul class="rd-list" style="margin:0;"><li><b>A7 看過紀錄</b>：後端不提供 API，「看過引導」改由前端存在玩家的瀏覽器。換裝置、換瀏覽器、清除瀏覽資料，或換到不同網域的線路（combo、fada、llg）時，引導會再出現一次。觸發規則拿掉「跨線路共用」「換裝置不重跳」，觸發條件改為「還沒看過時」；異常 #4 改為下次觸發時再播放；總覽同步。</li><li><b>分頁標題</b>：改為「[抽寶箱+新手教學] 成效優化」。</li></ul></td></tr>
+<tr><td>V1.4</td><td>2026-12-18</td><td>Shaun</td><td><ul class="rd-list" style="margin:0;"><li><b>A2 提示</b>：動態改為從畫面左側由左往右滑入、往左滑出。</li><li><b>A7-A 結束</b>：按「知道了」後留在遊戲畫面，CRM 選單保持展開，不再回到寶箱；按「跳過教學」照舊留在寶箱（動態示意同步調整）。A1 配合：結算彈窗之後每次打開寶箱都會顯示（同現行）；第 9 格觸發 A7-A 且按「知道了」時，下次打開寶箱才顯示結算彈窗。</li><li><b>A7 美術定稿</b>：A7-B 第 2 步依 UI 定稿，示意卡第一款遊戲顯示為已選取、PROCEED 顯示為可按的樣式，用箭頭從遊戲指向 PROCEED（取代 ①② 編號），兩者只顯示、不可點；被框出的元件放大為原尺寸的 1.2 倍；A7-A ①②④、A7-B ①③ 換成 UI 定稿畫面；動態示意同步調整。</li><li><b>文案 C3、C11</b>：照 UI 定稿，C3 改為「FREE SPIN 卡已收在 {背包}！」，C11 結尾加「！」，各語系同步；示意卡底部「SAMPLE CARD」各語系都用英文，不翻譯。</li><li><b>A4 外圈</b>：解鎖時外圈滿圈後歸零，從下一階段重新開始。</li><li><b>A7-B 第 2 步</b>：背包捲動改為「遊戲或 PROCEED 被對話框擋住時才捲動」，不再限定直式。</li><li><b>文案 C1</b>：A2 提示文字照 UI 定稿拆成 2 行：第 1 行沿用 <code>chest_toast_fs_added</code>（文字改為第 1 行），第 2 行為強調色，新增 <code>chest_toast_fs_use_now</code>；動態示意同步調整。</li><li><b>橫式動態示意</b>：A2、A7-A、A7-B 加上橫式動態示意（版面照 UI 定稿的橫式畫面，時間同直式）；A4 的動態示意是 CRM icon 近照，直式、橫式相同。</li><li><b>A1 結算彈窗</b>：點彈窗以外的區域可關閉彈窗，留在寶箱畫面。</li><li><b>A7 步驟標示</b>：依 UI 定稿，對話框的「Step n/2」文字改為步驟指示點（2 個，不帶文字）；文案 C4 刪除步驟標示（fs_tut_step）；規格中的步驟名稱改為「第 1 步／第 2 步」；A7-A ① 換成 UI 定稿畫面；動態示意同步調整。</li><li><b>A7-B 動態示意</b>：示意卡改為連續動態：先展開，再往上捲動到第 2 步的位置（原本是直接切換）；卡片照 UI 定稿畫出「VIEW DETAILS」、收合鈕與底部「SAMPLE CARD」；結束時示意卡移除（原本會變回收合的卡）。</li><li><b>A4 搖動</b>：CRM icon 每次解鎖搖動一次（約 0.6 秒、約 3 下），多格同時解鎖只搖一次；選單寶箱項目約每 3 秒搖動一次，搖法同 CRM icon；FREE GAME、自動旋轉中照常搖動；搖動的樣子以設計師的動態設計為準。</li><li><b>動態</b>：A2、A4、A7 與 UI 資源清單拿掉動態秒數（保留 A2 提示停留約 2 秒，以及 A4 的搖動次數與間隔），動態示意只表達流程；實際動態與時間以設計師的動態設計為準。</li></ul></td></tr>
 <tr><td>V1.3</td><td>2026-12-16</td><td>Shaun</td><td><ul class="rd-list" style="margin:0;"><li><b>A7-B 背包引導</b>：改由前端用實際背包畫面製作，不再使用背包截圖；引導期間在 AVAILABLE 頁籤最上方加一張前端產生的示意卡（最便宜稀有度、全新、標「範例」，Time Left 不倒數），玩家自己的卡照常列在下方、不可點；示意卡不寫入後端、不能使用、不計入事件；（直式）示意卡自動展開、背包自動往上捲動；引導通用規則與異常狀態配合調整。</li><li><b>A7 頁</b>：A7-A 選單展開後約 0.5 秒進到 Step 2/2（含動態示意）；A7-B 換上 Figma 12/16 畫面，示意卡標籤改用 Figma 圖；整頁文字精簡，同一件事只寫一次（移除製作方式說明框與觸發規則表的「內容／結束／引導期間」；各步驟流程只寫在動態示意旁，規則框只留畫面與引導期間的規定；圖說改為步驟名稱）；示意卡從 A7-B 規則移出，獨立成 01.3：說明示意卡是什麼，並用圖比較和一般 FREE SPIN 卡的 3 處不同（標籤、Time Left、卡片底部）。</li><li><b>文案</b>：新增 C15（示意卡標籤「範例」，fs_tut_sample_tag）；C12 的按鈕名稱改用 {backpack_btn_proceed}，和玩家背包上的按鈕一致。</li><li><b>A4 CRM icon</b>：改為「外顯圖示改動＋解鎖提示」：拿掉遊戲機圖示，CRM icon 直接顯示目前版本優先順序最高的功能（寶箱 &gt; 背包 &gt; 排行 &gt; 紀錄），沒有任何功能或圖示載入失敗時顯示遊戲機圖示；選單展開時 CRM icon 變成 ✕；外圈、C9、搖動、C10 跟著寶箱圖示；紅點：選單裡任一功能有紅點，外層就顯示紅點（不帶數字），數字只在選單項目上（寶箱：可翻格數；背包：可用卡張數）；頁面改為「功能說明、組成元件、行為」三段，加改版前後對照與新的動態示意；A7-A 圖注明 CRM icon 外觀以 A4 為準。</li><li><b>UI 資源清單</b>：移除背包截圖；新增示意卡；A4 改為預設外框、功能圖示、✕、C9、C10、選單寶箱項目的數字紅點、搖動；每列加上元件圖並列出組成，方便設計師對照要做的元件；表頭固定在上方；A7-A、A7-B 各列一份橫式畫面。</li><li><b>事件</b>：chest_icon_click 加記當下顯示的功能。</li><li><b>總覽</b>：玩家故事第 5 點改為「不會再看到『今天已達上限』，而會被引導到抽寶箱畫面」。</li><li><b>A4 補充</b>：移除發光效果；背包數字超過 99 顯示 99+。</li><li><b>文字精簡</b>：全文同一件事只寫一次（首頁、流程、A1、A2、A4、A7、UI 資源清單），圖註只寫來源；移除流程頁「給 QA」（併入 A7 異常 #5）；文案總表 Key 已加入多國語系主檔。</li></ul></td></tr>
 <tr><td>V1.2</td><td>2026-12-03～12-11</td><td>Shaun</td><td><ul class="rd-list" style="margin:0;"><li><b>規格書結構</b>：改為一個功能一頁（A1、A2、A4、A7）；新增「UI 資源清單」頁；首頁加「改動 FS V2.0」標籤說明；各功能頁加「本功能新增的元件」；文案總表獨立一頁；事件併入成效指標頁；移除「開發 Task 與成本」「最小 vs 完整」頁；頁籤加編號、可左右捲動；畫面改用 Figma；加上線框示意說明；只寫行為、不寫外觀；用語統一（彈窗、頁籤、遮罩、直式／橫式）；全文文字精簡。</li><li><b>規則</b>：新增第一抽固定卡（每個帳號功能上線後第一次開蛋，固定開出最便宜的 FREE SPIN 卡，其他格照活動設定；A7-A 仍以拿到卡為觸發條件，加 QA 說明）；可用時間只寫在運作流程 STEP 5（移除卡片可用時間表），並寫明寫入失敗時照卡別預設；FREE SPIN 卡局不計入累積押注（加「給後端」說明）；標示改動 FS V2.0 的地方（紅點意義、背包直接入口）<span class="chg">改動 FS V2.0</span>。</li><li><b>A1 結算畫面</b>：拿掉「Daily limit reached」；9 格翻完後的結算彈窗改版（C8，取代現行「今日寶箱全部抽完」彈窗，加現行 vs 本版對照圖），倒數與寶箱同一來源；「前往背包」關閉寶箱、打開背包。</li><li><b>A2 提示</b>：加「前往背包」按鈕，整個提示框可點；滑入、停留約 2 秒、滑出（加循環動態示意）；連續翻到多張只保留一個提示。</li><li><b>A4 CRM icon</b>：外圈改為本階段進度（照抽寶箱 CRM 規格 v5.3）；解鎖時搖動（本版新增）、紅點、提示對話框（C10）；選單寶箱項目顯示可翻格數並搖動；加 9 格全部翻完的畫面（外圈全滿）；對話框淡出後，還有格子可解鎖時 C9 重新顯示（加循環動態示意）。</li><li><b>A7 引導</b>：拆成 A7-A 寶箱引導、A7-B 背包引導，每個帳號各一次；A7-A 第 1 步加「跳過教學」「查看背包」；A7-A 用實際畫面＋遮罩，A7-B 用 4 張英文背包截圖；刪除「最大獎卡隔天才能用」的說明；引導通用規則改為配合 A7（自動換步約 1 秒、每步最多兩句、第 2 步「知道了」、第 1 步可放「跳過教學」）；A7-A、A7-B 加循環動態示意。</li><li><b>文案</b>：最終為 C1～C4、C8～C14（刪除原 C5～C7）；以 {key} 引用多國語系 key，背包選單統一用 {backpack_menu_item}；C2 局數改用 {n}；文案總表改為 14 個語系（繁中原文＋翻譯草稿，用語照多國語系主檔），多段文案拆成一列一句，並加上建議 key；C10 改為不提寶箱的中性用語（「有獎勵等你來拿！」），各主題都適用。</li><li><b>事件與指標</b>：新增 chest_menu_click、chest_toast_bag_click；fs_guide_start 附引導代號；fs_guide_end 加「跳過教學」；「解鎖後回到寶箱」改以選單點擊計算。</li><li><b>待確認</b>：已處理的事項都寫進規格（#1、#4 照預設；#5 沿用前一版；#17 用 {backpack_menu_item}；#21 中斷後下次觸發時重播；#33 C2 改用 {n}；#20 改通用規則配合 A7），其餘交由團隊處理；移除待確認頁；活動最後一天的重置倒數屬活動規格，不列入本規格。</li></ul></td></tr>
 <tr><td>V1.0 草稿</td><td>2026-12-01</td><td>Milu</td><td>A7 引導從 4 步精簡為 2 步：畫面壓暗、每步框 2 個重點、每個框一句話，全部在寶箱畫面完成（方案 A）；拿掉略過鈕；新增「引導通用規則」（之後所有功能的引導都適用）；文案 C2～C6 改為短句。</td></tr>
